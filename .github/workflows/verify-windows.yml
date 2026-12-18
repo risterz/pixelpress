@@ -1,0 +1,33 @@
+name: Verify Windows release candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify-windows:
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Fetch the exact private draft ZIP and verifier
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $repo = $env:GITHUB_REPOSITORY
+          if ($repo -ne 'risterz/pixelpress') { throw 'Unexpected repository' }
+          $r = gh api "repos/$repo/releases?per_page=100" | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0) { throw 'Could not read private draft metadata' }
+          $a = @($r | Where-Object { $_.draft -and $_.tag_name -eq 'v1.3.0' } | ForEach-Object { $_.assets } | Where-Object { $_.name -eq 'PixelPress-v1.3.zip' })
+          if ($a.Count -ne 1) { throw 'Expected one exact Windows draft asset' }
+          $zip = Join-Path $env:RUNNER_TEMP 'PixelPress-v1.3.zip'
+          gh api "repos/$repo/releases/assets/$($a[0].id)" -H 'Accept: application/octet-stream' > $zip
+          if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne '50e511f5ded298b29eafc6e7ef1d41e66d0d73287d8f8a5b500aec2a86e3ee73') { throw 'Draft ZIP differs from the reviewed candidate' }
+          $source = gh api "repos/$repo/contents/verification/verify_windows.py?ref=39aaa70f819a1bd8307bd6f0d981571ef2b28b02" | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $source.encoding -ne 'base64') { throw 'Unable to load the reviewed verifier' }
+          [IO.File]::WriteAllBytes((Join-Path $env:RUNNER_TEMP 'verify_windows.py'), [Convert]::FromBase64String($source.content))
+      - name: Run the real Windows launcher and conversion
+        shell: pwsh
+        run: |
+          python (Join-Path $env:RUNNER_TEMP 'verify_windows.py') (Join-Path $env:RUNNER_TEMP 'PixelPress-v1.3.zip')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
