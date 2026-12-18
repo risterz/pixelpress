@@ -4,7 +4,7 @@
 Make a full-size screenshot, a thumbnail and a square post from one image.<br>
 PixelPress works on still PNG, JPEG and WebP files in your browser and leaves your originals alone.</p>
 
-<p align="center"><a href="https://github.com/risterz/pixelpress/releases"><strong>Get the Windows ZIP (private draft)</strong></a><br>
+<p align="center"><a href="https://github.com/risterz/pixelpress/releases/tag/v1.3.0"><strong>Get the Windows ZIP</strong></a><br>
 <a href="#visual-tour">Visual tour</a> · <a href="#first-export">First export</a> · <a href="docs/USAGE.md">Usage guide</a> · <a href="docs/DEVELOPMENT.md">Developer guide</a></p>
 
 ## Visual tour
@@ -20,7 +20,7 @@ PixelPress works on still PNG, JPEG and WebP files in your browser and leaves yo
 
 ## First export
 
-1. **Unpack.** From the [private v1.3.0 release draft](https://github.com/risterz/pixelpress/releases), download `PixelPress-v1.3.zip`, not GitHub’s source archive. Choose **Extract all**.
+1. **Unpack.** From the [private v1.3.0 release](https://github.com/risterz/pixelpress/releases/tag/v1.3.0), download `PixelPress-v1.3.zip`, not GitHub’s source archive. Choose **Extract all**.
 2. **Launch.** Double-click `Start PixelPress.cmd` and keep the console open while you work. The Windows x64 package needs no separate Node or Python install.
 3. **Try the examples.** Choose **Add folder → Examples**, select **PNG**, then **Convert all → Download ZIP**. Inside you’ll find two files called `mark.png`: one in `Examples/UI/`, the other in `Examples/characters/`. Neither overwrote the other.
 
