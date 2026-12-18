@@ -4,7 +4,7 @@
 Make a full-size screenshot, a thumbnail and a square post from one image.<br>
 PixelPress works on still PNG, JPEG and WebP files in your browser and leaves your originals alone.</p>
 
-<p align="center"><a href="https://github.com/risterz/pixelpress/releases/tag/v1.3.0"><strong>Get the Windows ZIP</strong></a><br>
+<p align="center"><a href="https://pixelpress-dq5.pages.dev/"><strong>Open PixelPress</strong></a> · <a href="https://github.com/risterz/pixelpress/releases/tag/v1.3.0">Release notes</a><br>
 <a href="#visual-tour">Visual tour</a> · <a href="#first-export">First export</a> · <a href="docs/USAGE.md">Usage guide</a> · <a href="docs/DEVELOPMENT.md">Developer guide</a></p>
 
 ## Visual tour
@@ -20,9 +20,9 @@ PixelPress works on still PNG, JPEG and WebP files in your browser and leaves yo
 
 ## First export
 
-1. **Unpack.** From the [private v1.3.0 release](https://github.com/risterz/pixelpress/releases/tag/v1.3.0), download `PixelPress-v1.3.zip`, not GitHub’s source archive. Choose **Extract all**.
-2. **Launch.** Double-click `Start PixelPress.cmd` and keep the console open while you work. The Windows x64 package needs no separate Node or Python install.
-3. **Try the examples.** Choose **Add folder → Examples**, select **PNG**, then **Convert all → Download ZIP**. Inside you’ll find two files called `mark.png`: one in `Examples/UI/`, the other in `Examples/characters/`. Neither overwrote the other.
+1. **Open** [PixelPress](https://pixelpress-dq5.pages.dev/) in your browser. No install or sign-in needed.
+2. **Add** a PNG, JPEG, or WebP and choose the format you want. Use **Add folder** if you want to keep your folder structure.
+3. **Convert all**, then save one result or choose **Download ZIP** to get the batch. Your original files stay untouched.
 
 ## Under the hood
 
@@ -35,13 +35,6 @@ npm run dev
 
 Run `npm run build` for the static app in `dist/`. The [developer guide](docs/DEVELOPMENT.md) covers testing and deployment.
 
-**Release checks:** v1.3 passed **75 browser checks** and **56 command-line checks**. A separate [Windows Server 2025 x64 run](https://github.com/risterz/pixelpress/actions/runs/50316160432) exercised both `.cmd` launchers from the exact release ZIP. Chrome converted all three examples; the test checked pixels and folder paths in the downloaded ZIP.
-
-<details>
-<summary>Bundled Windows runtime and checksum</summary>
-
-The portable package includes the [official CPython 3.14.11 x64 embeddable runtime](https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip). Upstream archive SHA-256: `52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964`.
-
-</details>
+**Release checks:** v1.3 passed **75 browser checks** and **56 command-line checks**. A separate [Windows Server 2025 x64 run](https://github.com/risterz/pixelpress/actions/runs/50316160432) exercised both `.cmd` launchers from the separately packaged Windows ZIP. Chrome converted all three examples; the test checked pixels and folder paths in the downloaded ZIP.
 
 [Design notes](DESIGN.md) · [Distribution and third-party notices](DISTRIBUTION.md) · [Project licensing](PROJECT-NOTICE.md)
