@@ -25,4 +25,4 @@ In PowerShell, run `Get-FileHash .\PixelPress-v1.3.zip -Algorithm SHA256` and co
 
 PixelPress v1.3 adds folder imports that keep subfolders in ZIP exports, 2–6 exact-size outputs per image, and side-by-side JPEG/WebP previews under one size limit. All image processing stays on your device. On Windows x64, extract the entire ZIP into a fresh folder and open **Start PixelPress.cmd**.
 
-**Verification before native gate:** 75 browser groups on Linux Chromium; 56 command-line checks. Native Windows execution is pending. Keep the release unpublished until the exact asset and its distribution notices have both cleared review.
+**Verified:** 75 browser groups on Linux Chromium and 56 command-line checks passed. The exact v1.3 ZIP also passed [native Windows verification](https://github.com/risterz/pixelpress/actions/runs/50316160432) on Windows Server 2025 x64, including both launchers and actual PNG conversions. The test does not clear the separate [external distribution requirements](../DISTRIBUTION.md). Keep the release unpublished until those requirements are confirmed.
