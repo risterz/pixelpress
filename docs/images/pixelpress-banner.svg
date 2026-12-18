@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 270" role="img" aria-labelledby="title desc">
+  <title id="title">PixelPress</title>
+  <desc id="desc">An original cut-letter wordmark beside a landscape print with overlapping crop frames. On a charcoal background, PIXEL is paper white and PRESS is orange.</desc>
+  <defs>
+    <path id="p" d="M0 0H46L60 14V43L47 56H18V84H0ZM18 16V40H39L43 36V21L38 16Z"/>
+    <path id="i" d="M0 0H18V84H0Z"/>
+    <path id="x" d="M0 0H20L34 26L49 0H69L45 40L71 84H50L34 55L17 84H-3L23 40Z"/>
+    <path id="e" d="M0 0H55V16H18V32H48V48H18V68H56V84H0Z"/>
+    <path id="l" d="M0 0H18V68H52V84H0Z"/>
+    <path id="r" d="M0 0H46L60 14V40L49 51L65 84H45L31 55H18V84H0ZM18 16V39H38L43 34V21L38 16Z"/>
+    <path id="s" d="M13 0H56V16H22L18 20V29L22 33H45L58 46V71L45 84H0V68H36L40 64V55L36 51H13L0 38V13Z"/>
+    <clipPath id="frame"><rect x="880" y="45" width="258" height="174"/></clipPath>
+  </defs>
+  <rect width="1200" height="270" fill="#191d1d"/>
+  <path d="M24 55V23H56M1144 23h32v32M1176 216v31h-32M56 247H24v-31" fill="none" stroke="#65716c" stroke-width="2"/>
+  <g font-family="monospace" font-size="16" font-weight="bold" letter-spacing="2.6">
+    <path d="M61 38h14v14H61zm18 0h7v7h-7z" fill="#ff9460"/>
+    <text x="99" y="51" fill="#c5c6b7">BROWSER IMAGE WORKBENCH</text>
+  </g>
+  <g transform="translate(67 80) scale(1.25 1.28) skewX(-5)" fill-rule="evenodd">
+    <g fill="#f7f3de"><use xlink:href="#p"/><use x="66" xlink:href="#i"/><use x="92" xlink:href="#x"/><use x="169" xlink:href="#e"/><use x="231" xlink:href="#l"/></g>
+    <g fill="#ff9460"><use x="292" xlink:href="#p"/><use x="359" xlink:href="#r"/><use x="429" xlink:href="#e"/><use x="491" xlink:href="#s"/><use x="556" xlink:href="#s"/></g>
+  </g>
+  <path d="M61 210H825" stroke="#4e5855" stroke-width="1.5"/>
+  <g fill="#e8e4cf" font-family="monospace" font-size="17" font-weight="bold" letter-spacing="2">
+    <text x="61" y="236">PNG</text><text x="144" y="236">JPEG</text><text x="242" y="236">WEBP</text>
+  </g>
+  <path d="M120 224v11m98-11v11" stroke="#ff9460" stroke-width="3"/>
+  <path d="M866 59v174h258" fill="none" stroke="#718479" stroke-width="3"/>
+  <g clip-path="url(#frame)">
+    <rect x="880" y="45" width="258" height="174" fill="#e0dcc4"/>
+    <circle cx="1063" cy="91" r="33" fill="#f48254"/>
+    <path d="M873 191l85-94 42 45 31-34 96 111H873z" fill="#81988a"/>
+    <path d="M873 193l71-46 20 17 45-38 88 78 49-47v74H873z" fill="#485d54"/>
+    <path d="M873 209l87-28 46 11 56-31 43 12 44-36v90H873z" fill="#273632"/>
+    <rect x="911" y="71" width="197" height="123" fill="none" stroke="#1a2522" stroke-width="1.7" stroke-dasharray="5 5" opacity=".8"/>
+    <rect x="957" y="73" width="116" height="116" fill="none" stroke="#1a2522" stroke-width="2.5"/>
+    <path d="M957 90V73h17m82 0h17v17m0 82v17h-17m-82 0h-17v-17" stroke="#fbf7df" stroke-width="4" fill="none"/>
+  </g>
+  <path d="M872 45h16m-8-8v16m250 166h16m-8-8v16" fill="none" stroke="#ff9460" stroke-width="2"/>
+</svg>

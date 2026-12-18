@@ -1,46 +1,44 @@
-# PixelPress
+<h1 align="center"><img src="docs/images/pixelpress-banner.svg" alt="PixelPress" width="100%"></h1>
 
-**Give one screenshot three jobs.** Turn a game capture into a full-size screenshot, a thumbnail, and a square post in one run. PixelPress converts still PNG, JPEG, and WebP images in your browser. Your originals stay untouched, and your images never get uploaded.
+<p align="center"><strong>One screenshot. Three exports. No uploads.</strong><br>
+Make a full-size screenshot, a thumbnail and a square post from one image.<br>
+PixelPress works on still PNG, JPEG and WebP files in your browser and leaves your originals alone.</p>
 
-![PixelPress in dark mode with screenshot, thumbnail, and square WebP exports ready to download](docs/images/export-set.jpg)
+<p align="center"><a href="https://github.com/risterz/pixelpress/releases"><strong>Get the Windows ZIP (private draft)</strong></a><br>
+<a href="#visual-tour">Visual tour</a> · <a href="#first-export">First export</a> · <a href="docs/USAGE.md">Usage guide</a> · <a href="docs/DEVELOPMENT.md">Developer guide</a></p>
 
-## Try it on Windows
+## Visual tour
 
-1. From the [private v1.3.0 release draft](https://github.com/risterz/pixelpress/releases), download **`PixelPress-v1.3.zip`**. Use the Windows release asset, not GitHub’s source archive.
-2. **Extract all**, then double-click **`Start PixelPress.cmd`**. Keep the console open while you work. No Node or Python installation needed on Windows x64.
-3. Click **Add folder** and pick the included `Examples` folder. Choose **PNG**, click **Convert all**, then **Download ZIP**. Look inside: `Examples/UI/mark.png` and `Examples/characters/mark.png` both survived, each in its own folder.
+| **01 / Make a set** | **02 / Compare the formats** |
+| :--- | :--- |
+| [![PixelPress showing a screenshot, thumbnail and square WebP export ready to download](docs/images/export-set.jpg)](docs/images/export-set.jpg) | [![PixelPress showing a split preview of JPEG and WebP with their file sizes](docs/images/format-comparison.jpg)](docs/images/format-comparison.jpg) |
+| In **Export workflow → Export set**, start with 1920×1080, 1280×720 and 1080×1080, or set your own dimensions. | Choose **Compare JPEG and WebP**. With a 500 KB limit, this sample used **43,962 bytes as WebP** and **79,005 as JPEG**, at the same dimensions. |
 
-## Three things worth trying
+*Open either screenshot for a closer look.*
 
-| When you need… | Try this |
-| --- | --- |
-| A screenshot, thumbnail, and square post | Choose **Export workflow → Export set**. Start with 1920×1080, 1280×720, and 1080×1080, or pick your own sizes. |
-| A sharp image under 500 KB | Choose **Compare JPEG and WebP**. Zoom in on small text, compare the actual bytes, and download the version you prefer. |
-| To hide a name before sharing | Open **Edit redactions**, cover the name, save, and convert again. Check the exported image. The covered pixels are black, but copies you downloaded earlier haven’t changed. |
+**Need to hide a name?** Open **Edit redactions**, cover it, save and convert again. Check the new export before sharing. Earlier downloads still contain the original pixels.
 
-![PixelPress comparing JPEG and WebP from the same sample, with a divider and byte counts](docs/images/format-comparison.jpg)
+## First export
 
-*One sample, one 500 KB limit. WebP came in at 43,962 bytes; JPEG at 79,005 bytes. Both kept the same dimensions.*
+1. **Unpack.** From the [private v1.3.0 release draft](https://github.com/risterz/pixelpress/releases), download `PixelPress-v1.3.zip`, not GitHub’s source archive. Choose **Extract all**.
+2. **Launch.** Double-click `Start PixelPress.cmd` and keep the console open while you work. The Windows x64 package needs no separate Node or Python install.
+3. **Try the examples.** Choose **Add folder → Examples**, select **PNG**, then **Convert all → Download ZIP**. Inside you’ll find two files called `mark.png`: one in `Examples/UI/`, the other in `Examples/characters/`. Neither overwrote the other.
 
-The [usage guide](docs/USAGE.md) walks through these jobs, including when to crop, when to pad, and what to change if an image won’t fit your limit.
+## Under the hood
 
-## Run from source
-
-Use Node.js 22.19 or later on the 22.x line, or Node.js 24+.
+**Run from source** with Node.js 22.19 or later on the 22.x line, or Node.js 24+:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-For a production build, run `npm run build`. The static app lands in `dist/`. See [build, test & deployment](docs/DEVELOPMENT.md) for the full setup.
+Run `npm run build` for the static app in `dist/`. The [developer guide](docs/DEVELOPMENT.md) covers testing and deployment.
 
-## Tested, not just zipped
-
-v1.3 passed **75 browser checks** and **56 command-line checks**. In a separate [Windows Server 2025 x64 run](https://github.com/risterz/pixelpress/actions/runs/50316160432), the exact release ZIP passed both `.cmd` launchers. Chrome converted all three example images, and the test checked the pixels and folder paths in the downloaded ZIP.
+**Release checks:** v1.3 passed **75 browser checks** and **56 command-line checks**. A separate [Windows Server 2025 x64 run](https://github.com/risterz/pixelpress/actions/runs/50316160432) exercised both `.cmd` launchers from the exact release ZIP. Chrome converted all three examples; the test checked pixels and folder paths in the downloaded ZIP.
 
 <details>
-<summary>Windows runtime provenance</summary>
+<summary>Bundled Windows runtime and checksum</summary>
 
 The portable package includes the [official CPython 3.14.11 x64 embeddable runtime](https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip). Upstream archive SHA-256: `52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964`.
 
