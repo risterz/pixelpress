@@ -1,0 +1,12 @@
+.settings-panel .exact-dimensions {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.65rem;
+}
+.settings-panel :is(.exact-dimensions input, #exact-fit, #saved-recipe, #recipe-name) { width:100%; min-width:0; }
+.settings-panel .recipe-options legend { padding-inline:0 .4rem; margin-bottom:0; }
+.settings-panel .recipe-name button { margin-block-start:.55rem; }
+.settings-panel .recipe-actions { display:flex; flex-wrap:wrap; gap:.45rem; margin-block-start:.6rem; }
+.settings-panel .recipe-delete { color:var(--danger); }
+.settings-panel .recipe-notice { min-height:0; margin-block-end:0; overflow-wrap:anywhere; }
+.settings-panel .recipe-notice:empty { margin:0; }

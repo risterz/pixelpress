@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PixelPress 1.2 release QA</title></head>
+<body style="font:15px/1.5 system-ui;margin:16px">
+  <h1>PixelPress 1.2 release QA</h1>
+  <p>Checks studio-size exports, redaction pixels, and private local settings using generated fixtures only.</p>
+  <button id="run">Run 1.2 checks</button> <b id="state" role="status">Ready</b>
+  <pre id="log" style="white-space:pre-wrap"></pre>
+  <p><button id="escape" disabled>Open manual Escape check</button> <span id="key-state"></span></p>
+  <section id="frames" aria-label="Release app viewport" style="overflow:auto;max-width:100%"></section>
+  <script type="module" src="/tests/studio.js"></script>
+</body>
+</html>

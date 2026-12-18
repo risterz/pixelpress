@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PixelPress 1.1 integration checks</title>
+</head>
+<body style="font: 15px/1.5 system-ui; margin: 16px">
+  <h1>PixelPress 1.1 integration checks</h1>
+  <p>Generated images only. Tests exercise real worker codecs and the release built for the app.</p>
+  <button id="run">Run 1.1 checks</button> <b id="state" role="status">Ready</b>
+  <pre id="log" style="white-space:pre-wrap"></pre>
+  <p><button id="keys" disabled>Open manual key check</button> <span id="key-result"></span></p>
+  <section id="frames" aria-label="Release app test viewport" style="overflow:auto;max-width:100%"></section>
+  <script type="module" src="/tests/advanced.js"></script>
+</body>
+</html>

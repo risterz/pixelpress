@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PixelPress release verification</title></head><body style="font:16px/1.45 system-ui;"><h1>PixelPress release verification</h1><p>Real browser checks use generated images only. Tests run one suite at a time.</p><button id="start">Run all checks</button> <b role="status" id="status">Ready</b><pre id="log" style="white-space:pre-wrap"></pre><section id="test"></section><script type="module">
+const sel=s=>document.querySelector(s),wait=ms=>new Promise(r=>setTimeout(r,ms));const packs=[['Batch workflows','batch','run','state','log'],['Exact sizes, masks and recipes','studio','run','state','log'],['Targets, naming and preview','advanced','run','state','log'],['Layout','layout','go','summary','log'],['Core app','browser','qa-go','qa-state','qa-log']];
+async function until(fn,label,ms){const t=Date.now();while(Date.now()-t<ms){let v=fn();if(v)return v;await wait(35)}throw Error(label+' timed out')}
+const records=()=>Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)).filter(k=>k?.startsWith('pixelpress:')).map(k=>[k,localStorage.getItem(k)]);
+sel('#start').onclick=async()=>{
+ const old=records();sel('#start').disabled=true;let good=0,bad=0;
+ for(const [label,path,button,state,log] of packs){
+  sel('#status').textContent='Running: '+label;for(const [k] of records())localStorage.removeItem(k);
+  const frame=document.createElement('iframe');frame.style.cssText='width:98%;height:600px;border:0';frame.title=label;sel('#test').replaceChildren(frame);
+  try{
+   frame.src='/tests/'+path+'.html?release=1';const d=await until(()=>frame.contentDocument?.readyState==='complete'&&frame.contentDocument.getElementById(button)&&frame.contentDocument,'load '+path,30000);
+   d.getElementById(button).click();const verdict=await until(()=>d.getElementById(state)?.textContent.match(/^(PASSED|FAILED): (\d+) passed, (\d+) failed/),'suite '+path,240000);
+   good+=Number(verdict[2]);bad+=Number(verdict[3]);sel('#log').textContent+=label+': '+verdict[0]+'\n'+d.getElementById(log).textContent.trim()+'\n\n';
+  }catch(e){bad++;sel('#log').textContent+='FAIL '+label+': '+e.message+'\n';}finally{frame.remove()}
+ }
+ for(const [k] of records())localStorage.removeItem(k);for(const [k,v] of old)localStorage.setItem(k,v);
+ sel('#status').textContent=(bad?'FAILED':'PASSED')+': '+good+' passed, '+bad+' failed';document.title=sel('#status').textContent+' | PixelPress';
+};
+</script></body></html>

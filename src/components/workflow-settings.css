@@ -1,0 +1,9 @@
+.settings-panel .pp-workflow { min-width:0; }
+.settings-panel .pp-workflow label { display:block; }
+.settings-panel .pp-workflow :is(input, select) { width:100%; min-width:0; max-width:100%; }
+.settings-panel .workflow-row { margin:.6rem 0; border:1px solid var(--line); border-radius:.7rem; padding:.65rem; min-width:0; }
+.settings-panel .workflow-row legend { padding:0 .3rem; margin:0; font-size:.8rem; }
+.settings-panel .workflow-row .field, .settings-panel .pp-workflow > .field { margin:.3rem 0; }
+.settings-panel .workflow-row .btn { margin-top:.25rem; min-height:36px; }
+.settings-panel .add-output { margin:.15rem 0 .7rem; }
+.settings-panel .workflow-error:empty { display:none; }

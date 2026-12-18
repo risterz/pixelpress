@@ -1,0 +1,14 @@
+.intake-actions {display:flex;gap:.55rem;flex-wrap:wrap;align-items:center;justify-content:center}
+.intake-actions .choose-files {margin:0}
+.folder-help {font-size:.79rem;color:var(--muted);text-align:center}
+.source-folder,.variant-name {overflow-wrap:anywhere}
+.variant-outputs {flex:1 0 100%;width:100%;grid-column:1/-1;min-width:0;display:grid;gap:.45rem}
+.variant-line {display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.45rem .65rem;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--recess)}
+.variant-line>div:first-child {min-width:0;overflow-wrap:anywhere}
+.variant-line strong,.variant-line small {display:block}
+.variant-line small {color:var(--muted);font-size:.76rem}
+.variant-line .item-error {color:var(--warning,var(--ink))}
+.variant-actions {display:flex;gap:.25rem;flex:none}
+.compare-variants {justify-self:start}
+.settings-body [hidden] {display:none!important}
+@media(max-width:440px){.variant-line{gap:.3rem;padding:.35rem}.variant-actions{gap:.125rem}.variant-actions .btn{padding:.3rem}}
